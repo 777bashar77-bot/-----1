@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>لعبة سوسو 💖</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff9ecf,#ffcce6);
+text-align:center;
+overflow:hidden;
+color:white;
+}
+
+.container{
+margin-top:120px;
+}
+
+.card{
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+padding:40px;
+border-radius:25px;
+width:380px;
+margin:auto;
+box-shadow:0 0 25px rgba(0,0,0,0.2);
+}
+
+h1{
+font-size:30px;
+}
+
+button{
+padding:12px 30px;
+margin-top:20px;
+border:none;
+border-radius:20px;
+font-size:18px;
+background:#ff4fa3;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff2f8a;
+transform:scale(1.1);
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:float 6s linear infinite;
+opacity:0.8;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<h1 id="title">مرحبا سوسو 💖</h1>
+
+<p id="question">
+جاهزة للعبة حب صغيرة معي؟ 😘
+</p>
+
+<button onclick="next()">ابدأ اللعبة 💕</button>
+
+</div>
+</div>
+
+<script>
+
+let step = 0;
+
+let questions = [
+
+"سؤال 1 💕<br>مين أكثر شخص بتحبيه؟ 😏",
+
+"سؤال 2 😘<br>بتشتاقيلي لما ما أحكي معك؟",
+
+"سؤال 3 💖<br>لو كنت جنبك هلا تعطيني بوس؟ 💋",
+
+"سؤال 4 🥺<br>بتحبي لما أدلعك؟",
+
+"سؤال 5 😍<br>قديش نسبة حبك إلي؟",
+
+"سؤال 6 💞<br>لو زعلنا شوي… منتصالح صح؟",
+
+"سؤال 7 😚<br>تعطيني حضن كبير؟",
+
+"سؤال 8 💕<br>أنا بحبك كتير… وانتي؟",
+
+"آخر سؤال 🥺"
+
+];
+
+function next(){
+
+if(step < questions.length){
+
+document.getElementById("question").innerHTML = questions[step];
+
+createHearts();
+
+step++;
+
+}else{
+
+document.getElementById("title").innerHTML="رسالة مني 💔";
+
+document.getElementById("question").innerHTML=
+"أنا آسف يا سوسو 😔<br><br>يمكن غلطت وزعلتك...<br>بس والله ما بدي غير ضحكتك 💖<br><br>بتسامحيني؟ 🥺💋";
+
+}
+
+}
+
+function createHearts(){
+
+let heart = document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=["💖","💕","💗","💋","😘"][Math.floor(Math.random()*5)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+
+</script>
+
+</body>
+</html>
